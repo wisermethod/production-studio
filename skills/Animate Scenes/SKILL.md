@@ -3,7 +3,7 @@ name: Animate Scenes
 type: skill
 category: media
 description: Walkthroughs and explainers animated to narration's word cues, and, with a HeyGen account, avatar scenes speaking the current take and bottom-right avatar windows over a narration span, using narration uploads and paid render requests with cost disclosed, each segment ready only after the Animator's review
-version: 0.3.1
+version: 0.3.2
 memory:
   - design
 gaps:
@@ -54,7 +54,7 @@ Apply step 2's recorded-drop check before treating a supplied window as planned.
 
 The caller loads this section before its cost line; it returns the selected `look` object to the caller and makes no billed call. No avatar scene or window is planned: return without an account or look question. Otherwise load `connectors/heygen/CONNECTOR.md` in `wiser`. A look already explicitly recorded for this production is the candidate without asking again, never a default inferred from the account.
 
-For either route, before any upload or billed call, call `heygen.avatars.list_looks` through the gateway with `limit: 50`, omitting ownership and type filters so private and public looks are both included as the member's account returns them. Follow every `has_more` and `next_token`; retain all pages as selection evidence. Read `heygen.avatars.list` through all its pages as needed to bind each returned `group_id` to the avatar's account name. A missing page, repeated token or contradictory relationship: stop this avatar work with the missing evidence named; never treat a partial list as complete. Missing connection or gateway takes Gateway answers for both routes.
+For either route, before any upload or billed call, call `heygen.avatars.list_looks` through `execute_read` with `limit: 50`, omitting ownership and type filters so private and public looks are both included as the member's account returns them. Follow every `has_more` and `next_token`; retain all pages as selection evidence. Read `heygen.avatars.list` through `execute_read` and follow all its pages as needed to bind each returned `group_id` to the avatar's account name. A missing page, repeated token or contradictory relationship: stop this avatar work with the missing evidence named; never treat a partial list as complete. Missing connection or gateway takes Gateway answers for both routes.
 
 **API:** Is the supplied `look_id` exactly one returned look's `id`, its `look_name` equal to that look's `name`, its avatar `name` equal to the account's avatar name, its status `completed`, and its `supported_api_engines` inclusive of `avatar_v`, with any explicit group readiness/consent state accepted by the connector? Yes: return exactly `{name, look_name, look_id}` and retain the returned look type, ownership and group relationship as evidence for pricing and generation. No candidate supplied, or it is gone, renamed, ambiguous or unusable: stop before any billed call, list the member's looks by avatar name, look name and type with readiness and whether each supports Avatar V, and ask which usable look. A look lacking `avatar_v` is unusable; no engine fallback. Use ids to disambiguate equal names, never the first result or a guess. An account name or required relationship not returned is unavailable, never inferred from an id. Their explicit answer resolves to that same object by this rule; no answer waits, a decline stops only the avatar work. Do not ask a likeness-consent question.
 
@@ -250,7 +250,7 @@ Pass that `window.rect` as `composite`'s `--rect` and use the resolved border wi
 
 ### Upload, render and download
 
-**API branch.** Use only `heygen.assets.upload_audio`, `heygen.videos.create`, `heygen.videos.get`, `heygen.videos.download` and `heygen.account.wallet` through the gateway's `execute`. Before each write save Generation inputs, the exact request body and separate stable idempotency keys for asset and render, derived from that generation key (8 to 64 letters, digits or hyphens). Each logical call keeps its same body/key on resume. Persist every returned asset/job id and answer in `avatar-job.json` in the scene folder and record its hash before the next call. A save failure stops immediately; no later call follows an unsaved id.
+**API branch.** Each action's declared kind determines its gateway tool. Use only `execute_write` for `heygen.assets.upload_audio`, `heygen.videos.create` and `heygen.videos.download`, and `execute_read` for `heygen.videos.get` and `heygen.account.wallet`. Before each write save Generation inputs, the exact request body and separate stable idempotency keys for asset and render, derived from that generation key (8 to 64 letters, digits or hyphens). Each logical call keeps its same body/key on resume. Persist every returned asset/job id and answer in `avatar-job.json` in the scene folder and record its hash before the next call. A save failure stops immediately; no later call follows an unsaved id.
 
 Before any `heygen.videos.create`, including an explicitly chosen replay, read this production's web claims, armed intents and bound web jobs, comparing the take cid, `look_id` and upload hash independently of route, workspace text or generation key. Does one match this tuple? Yes: stop this scene for reconciliation with the member, never an API render, even with saved dollar coverage or a standing grant. Unreadable, incomplete or contradictory records: stop for reconciliation too. No match and complete readable records: continue with the API branch below.
 
@@ -291,7 +291,7 @@ Use the analysis window pinned by the Cost step and its preflight for full scene
 
 ### Gateway answers
 
-Declare `root` as the owning root's `root:` value on every `execute`, with the selected account `label` where present and any further scope as `skills/Standing Approval/` in `wiser` states it. The same account is used for discovery, wallet, asset and video; never switch labels to clear a stop. Initial writes omit `confirm`. Which answer arrived?
+Declare `root` as the owning root's `root:` value on every gateway action call, using `execute_read`, `execute_write` or `execute_destructive` as the action's declared kind requires, with the selected account `label` where present and any further scope as `skills/Standing Approval/` in `wiser` states it. The same account is used for discovery, wallet, asset and video; never switch labels to clear a stop. Initial writes omit `confirm`. Which answer arrived?
 
 - Missing gateway or `needs_provider`: stop dependent avatar work and name **Set Up Connectors**' own human turn.
 - `needs_connect` or an expired/unready connection: **Connect Account** for `heygen`, the actual module called and returned label/status, in its own turn; no key in conversation. `local_only`: hand **Set Up Connectors** the local-gateway request; file upload/download need it. Independent scenes continue.

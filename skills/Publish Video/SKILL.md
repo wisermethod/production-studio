@@ -3,7 +3,7 @@ name: Publish Video
 type: skill
 category: media
 description: A finished production published unlisted on the member's YouTube channel with captions, a custom thumbnail, chapter timestamps and a playlist item, recorded with its current version or what remains incomplete
-version: 0.1.4
+version: 0.1.5
 memory:
   - design
 gaps:
@@ -139,7 +139,13 @@ Do the resolved values meet the connector's input schema, with a boolean for `ma
 
 ### 3. The channel
 
-Load `connectors/youtube/CONNECTOR.md` and `manifest.json` in `wiser` before the first call. Use only the local gateway's `execute` tool and published input keys. Call `youtube.channels.mine` with `{}`. Does the answer list exactly one channel? No: stop and report the returned count, ids and titles. Yes: keep its id, title and `long_uploads_status`. Does the record name a different channel? Yes: stop, naming both ids and titles. No: will this publish set a thumbnail, including a resume whose thumbnail is unset? No, including a public-only request, a re-check or a resume with its thumbnail already set: check the channel's identity alone and continue. Yes: is `long_uploads_status` exactly `allowed`? Yes: continue. Anything else, including a missing value: stop before the plan, name `https://www.youtube.com/verify` and say a custom thumbnail needs a verified channel. Make no YouTube write.
+Load `connectors/youtube/CONNECTOR.md` and `manifest.json` in `wiser` before the first call. Use only the local gateway and published input keys. Each action's declared kind determines its tool.
+
+- `execute_read` for `youtube.channels.mine`, `youtube.playlists.list`, `youtube.playlists.list_items`, `youtube.videos.get` and `youtube.captions.list`.
+- `execute_write` for `youtube.videos.upload`, `youtube.captions.insert`, `youtube.playlists.create` and `youtube.playlists.add_video`.
+- `execute_destructive` for `youtube.videos.set_thumbnail`, `youtube.playlists.remove_item` and `youtube.videos.update`.
+
+Call `youtube.channels.mine` with `{}` through `execute_read`. Does the answer list exactly one channel? No: stop and report the returned count, ids and titles. Yes: keep its id, title and `long_uploads_status`. Does the record name a different channel? Yes: stop, naming both ids and titles. No: will this publish set a thumbnail, including a resume whose thumbnail is unset? No, including a public-only request, a re-check or a resume with its thumbnail already set: check the channel's identity alone and continue. Yes: is `long_uploads_status` exactly `allowed`? Yes: continue. Anything else, including a missing value: stop before the plan, name `https://www.youtube.com/verify` and say a custom thumbnail needs a verified channel. Make no YouTube write.
 
 What did any connector call return instead of its expected answer?
 
