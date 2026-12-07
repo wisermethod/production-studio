@@ -17,7 +17,7 @@ Not for making or remaking a video. Judge an assembled video where its scenes me
 - **Gap:** a join whose silence leaves dead air or rushes the next line, against the production's other joins.
 - **Follow:** a join, a cut inside a recorded scene, a sped wait or a hold whose next picture the viewer cannot connect to what was just said, or that hides the step the narration names.
 
-Owns: `skills/Narrate/`, `skills/Assemble Video/`
+Owns: `skills/narrate/`, `skills/assemble-video/`
 
 The gate sits in `Assemble Video`, before the finished video is handed on, because a take shows as a patch only beside its neighbours. Narrate's own gates still run in Narrate: the member's yes to the cost before a billed call and each take's check before it becomes current. Out of scope: motion inside a made scene, the Animator's; words and cues, the Script Writer's; the picture's design, judged by `experts/Creative Director/` in `wiser`; pitch, breath and timbre, which are heard and are the member's own listen; and publishing. This expert judges from readings and frames, never by ear.
 

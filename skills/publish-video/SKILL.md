@@ -1,5 +1,5 @@
 ---
-name: Publish Video
+name: publish-video
 type: skill
 category: media
 description: A finished production published unlisted on the member's YouTube channel with captions, a custom thumbnail, chapter timestamps and a playlist item, recorded with its current version or what remains incomplete
@@ -131,7 +131,7 @@ Does it name a current upload? Yes: this is a change; retain that row and the ol
 Which settings apply? Resolve each independently, retaining an explicit `false`:
 
 - `made_for_kids`: supplied in the request: use it. Otherwise recorded: use it. Neither: ask once and wait for a boolean answer; it is never assumed.
-- Language: supplied: use it. Otherwise recorded: use it. Neither: does `<production>/narration/narration.json` exist and parse with a `settings.language`, the language recorded by `skills/Narrate/`? Yes: use that value. No: ask for the language; do not infer it from text.
+- Language: supplied: use it. Otherwise recorded: use it. Neither: does `<production>/narration/narration.json` exist and parse with a `settings.language`, the language recorded by `skills/narrate/`? Yes: use that value. No: ask for the language; do not infer it from text.
 - Category: supplied: use it. Otherwise recorded: use it. Neither: use `category_id: "27"`, Education.
 - Playlist: supplied id or title: use it. Otherwise recorded: use its id, or its title while the id is still `null`. Neither: ask once for a playlist id or title and wait.
 
@@ -149,10 +149,10 @@ Call `youtube.channels.mine` with `{}` through `execute_read`. Does the answer l
 
 What did any connector call return instead of its expected answer?
 
-- `needs_connect`: stop and load `skills/Connect Account/` in `wiser`, handing it service `youtube` and the module named in the status, or the called action's module where not supplied. Say `connectors/youtube/auth.md` in `wiser` states what must exist before connecting.
-- `local_only`: stop, saying publishing needs the local gateway, and hand `skills/Set Up Connectors/` in `wiser` that request.
+- `needs_connect`: stop and load `skills/connect-account/` in `wiser`, handing it service `youtube` and the module named in the status, or the called action's module where not supplied. Say `connectors/youtube/auth.md` in `wiser` states what must exist before connecting.
+- `local_only`: stop, saying publishing needs the local gateway, and hand `skills/set-up-connectors/` in `wiser` that request.
 - A write's `needs_confirmation`: step 7. A read's policy confirmation: show its stop and repeat the identical call with `confirm: true` only on the member's yes; no answer waits and anything else stops.
-- Any other status: stop and load `skills/Connection Troubleshooter/` in `wiser`, handing it the returned status and gateway route. Step 7's explicit thumbnail exception is the only exception.
+- Any other status: stop and load `skills/connection-troubleshooter/` in `wiser`, handing it the returned status and gateway route. Step 7's explicit thumbnail exception is the only exception.
 - Neither an expected answer nor a status: stop and report the unexpected answer, without assuming anything ran.
 
 Resolve the playlist with `youtube.playlists.list`, `max_results: 50`, following each `next_page_token` as `page_token` until none remains. Does the supplied id match one owned playlist, or the title exactly one?
@@ -170,11 +170,11 @@ Are the viewer and what the video teaches in the request? Yes: use them. Any mis
 
 Build each fixed chapter line from the supplied start and unchanged title: `m:ss Title`, or `h:mm:ss Title` from one hour on, with seconds and, after an hour, minutes zero-padded to two digits. Timestamps use whole seconds, rounding a fractional start down; write the first timestamp as `00:00`. Keep the exact UTF-8 lines for comparison.
 
-Load and run `skills/Content Author/` in `wiser` by name. Hand it the owning root and the viewer and teaching brief wrapped in its `<user_request>` and `<source_material>`. It resolves the bound writing `voice` itself; it stops on an unbound or unavailable key: stop this run too, without writing substitute copy.
+Load and run `skills/content-author/` in `wiser` by name. Hand it the owning root and the viewer and teaching brief wrapped in its `<user_request>` and `<source_material>`. It resolves the bound writing `voice` itself; it stops on an unbound or unavailable key: stop this run too, without writing substitute copy.
 
 Give Content Author its step 1 frame: the reader is the video's viewer, the format is a YouTube title and description, and the length is a description of at most about 900 characters. Ask it for a title of 1 to 100 Unicode code points, the description's prose, and two to six words for the thumbnail band. Its prose holds no timestamp and no time of day. On a change, also ask for one pointer line for the old upload's viewers, using the literal `NEW_VIDEO_URL` once as the new address, with no timestamp. None may contain `<` or `>`. Have it return the copy to this skill in the conversation in four labelled parts: `Title:`, `Prose:`, `Band:` and `Pointer:`, the last empty when this is not a change. This skill writes those four parts with those labels into one new file, `<production>/publish/copy-YYYY-MM-DD.md`, using `copy-YYYY-MM-DD-2.md`, `-3.md` and so on where taken. Inspect the directory and chosen path first; never overwrite.
 
-This skill builds the description: the prose, one empty line, then the built chapter lines, each a whole line of its own, in the supplied list's order. With explicit chapter omission, use the prose alone. Before any YouTube write, check every limit, including the assembled description's 5,000 UTF-8 byte cap, the band word count, the single pointer line containing exactly one `NEW_VIDEO_URL` where required, and the chapter lines byte-identical to the built ones. Does any text outside the built chapter lines' leading timestamps, including the title, prose, band words, pointer line and every chapter title, match step 1's timestamp check, or does any other check fail? Yes: return the copy to `skills/Content Author/` in `wiser` once, naming each miss, and have it return the correction in the same four labelled parts in the conversation; this skill writes them to the next free copy filename, then rebuilds and checks again. A second miss stops before any YouTube write; neither trim nor rewrite its copy here. No: keep the assembled description and record the copy file's path relative to the production folder as the row's `copy`.
+This skill builds the description: the prose, one empty line, then the built chapter lines, each a whole line of its own, in the supplied list's order. With explicit chapter omission, use the prose alone. Before any YouTube write, check every limit, including the assembled description's 5,000 UTF-8 byte cap, the band word count, the single pointer line containing exactly one `NEW_VIDEO_URL` where required, and the chapter lines byte-identical to the built ones. Does any text outside the built chapter lines' leading timestamps, including the title, prose, band words, pointer line and every chapter title, match step 1's timestamp check, or does any other check fail? Yes: return the copy to `skills/content-author/` in `wiser` once, naming each miss, and have it return the correction in the same four labelled parts in the conversation; this skill writes them to the next free copy filename, then rebuilds and checks again. A second miss stops before any YouTube write; neither trim nor rewrite its copy here. No: keep the assembled description and record the copy file's path relative to the production folder as the row's `copy`.
 
 ### 5. The thumbnail
 

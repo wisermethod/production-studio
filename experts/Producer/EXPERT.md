@@ -17,7 +17,7 @@ Not for making or remaking a production. Judge it as a whole and over its life, 
 - **Exposure:** a frame showing a password or secret in plain view, or anything a blur rule hides, an upload that is not unlisted or private first, a new playlist that is not private or an existing playlist that is public, or a replacement breaking the link to the current upload.
 - **Cost:** spend beyond what the member approved.
 
-Owns: `skills/Produce Video/`, `skills/Set Up Voice Clone/`, `skills/Publish Video/`
+Owns: `skills/produce-video/`, `skills/set-up-voice-clone/`, `skills/publish-video/`
 
 The gate sits in `Produce Video`, before `Publish Video` runs. Set Up Voice Clone's own setup gate and Publish Video's member yes at each gateway stop still run there. Out of scope: the script's words and cues, the Script Writer's; motion inside a scene, the Animator's; sound and joins, the Editor's; the picture's design, judged by `experts/Creative Director/` in `wiser`; and prose, judged by `experts/Ghost Writer/` in `wiser`. Caption design, readability and continuity are the Editor's in Assemble Video's gate, never this exposure lens. Judge from the supplied records, reports and frames, never by ear.
 

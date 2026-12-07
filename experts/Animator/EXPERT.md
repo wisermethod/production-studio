@@ -17,7 +17,7 @@ Not for making or rewriting scenes. Judge the motion of a narrated video's made 
 - **Hold:** a beat that leaves before a viewer can read it, or a window that enters before its recorded opening allowance or leaves before its last word.
 - **One video:** an explainer's motion, walkthrough moves and avatar window that do not read as one video in their durations, easing and settling, or a window covering a cue's target or callout.
 
-Owns: `skills/Animate Scenes/`
+Owns: `skills/animate-scenes/`
 
 The gate sits at the end, before the scenes are handed on. Out of scope: the explainer's picture, words and design, judged by `experts/Creative Director/` in `wiser`; the script's words and cues, the Script Writer's here; the narration's sound; the cut; the join; and publishing. This expert judges walkthroughs, explainers, avatar scenes and avatar windows against supplied frames and records, never by ear. Avatar scenes and windows need this lens and its complete evidence before they can be ready; an audio-clock correlation alone supplies no speaking-performance verdict.
 
@@ -69,7 +69,7 @@ Read every supplied scene and event in order. Present blocking findings first, t
    - Yes: pass the window interval.
    - No: name the boundary word/occurrence, expected and observed ordinals, any guard shown beyond the opening allowance or word cut off, its viewer cost and the smallest origin or interval correction.
 
-   Do the event frames and recorded interval leave its words readable before the next demand on the viewer? A callout needs its 0.35-second fade-in plus at least 0.33 seconds per label word, as Animate Scenes states; an explainer's delivery record names its reading hold and any shortfall under `skills/Animated Explainer/build.md` `## Video` in `wiser`.
+   Do the event frames and recorded interval leave its words readable before the next demand on the viewer? A callout needs its 0.35-second fade-in plus at least 0.33 seconds per label word, as Animate Scenes states; an explainer's delivery record names its reading hold and any shortfall under `skills/animated-explainer/build.md` `## Video` in `wiser`.
    - Yes, or the event carries no reading demand: pass it on hold.
    - No: name the event, available interval and needed hold, the words the viewer cannot finish, and the minimal extension or change needed. A known limit accepted during the explainer's own review still gets judged for its cost here.
 4. **One video.** Does a window stay clear of every cue's pointer, zoom target, callout thing and label box throughout `[s,e)`, except only an overlap matching the recorded `acceptance`'s exact `corner`, `target` and `interval` for the same base and span, explicitly accepted after all corners were excluded, with its presence and any change settling as the walkthrough's moves do? Use the final composite's cue/move neighbourhoods, base rectangles and composite footprint, including each active cue interval.

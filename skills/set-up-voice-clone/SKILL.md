@@ -1,5 +1,5 @@
 ---
-name: Set Up Voice Clone
+name: set-up-voice-clone
 type: skill
 category: media
 description: One person's confirmed voice clone on the root's ElevenLabs, HeyGen or free local route, recorded with its cloning consent for later productions, or a named stop
@@ -14,7 +14,7 @@ gaps:
 
 ## Context
 
-This skill writes no script, narrates no production, and asks nothing about music or footage. The script belongs to `skills/Write Script/`, and narration to `skills/Narrate/`. Use when a person needs a voice clone on this root's chosen narration route, ElevenLabs, HeyGen or the free local Chatterbox route. Set up only the chosen route.
+This skill writes no script, narrates no production, and asks nothing about music or footage. The script belongs to `skills/write-script/`, and narration to `skills/narrate/`. Use when a person needs a voice clone on this root's chosen narration route, ElevenLabs, HeyGen or the free local Chatterbox route. Set up only the chosen route.
 
 This plugin's `AGENTS.md`, Standing constraint, says:
 
@@ -25,7 +25,7 @@ This plugin's `AGENTS.md`, Standing constraint, says:
 > Every skill that clones a voice or likeness carries this rule in its own body, because a host that loads skills alone never reads this file.
 > That constraint is decided; it binds any later design and is not open for a build session to relax or to tighten.
 
-`skills/Play Author/` in `wiser`, Writing Process step 10, forbids a rights or provenance check on material a person hands a skill. This question stays: it asks whether to clone a person at all, before anything is handed over.
+`skills/play-author/` in `wiser`, Writing Process step 10, forbids a rights or provenance check on material a person hands a skill. This question stays: it asks whether to clone a person at all, before anything is handed over.
 
 The Producer owns this skill; this setup's own gate, the member's confirmation of the listed or added voice clone and, on the free route, acceptance of the trial, still runs here. Cloning a person's likeness and HeyGen professional voice cloning are gaps of this skill; either requested: name it and stop that ask.
 
@@ -149,14 +149,14 @@ Before upload, save a new `heygen-clone-<UUID>.json` in this program, tied to th
 
 **Gateway stops, for every call in either account branch.** Which result arrived?
 
-- Gateway tools missing or `needs_provider`: stop and load `skills/Set Up Connectors/` in `wiser` with the session's gateway state for its own human turn.
+- Gateway tools missing or `needs_provider`: stop and load `skills/set-up-connectors/` in `wiser` with the session's gateway state for its own human turn.
 - `local_only`, or the upload cannot run on this gateway: stop and hand **Set Up Connectors** the request for the local gateway by name. Only a command-line harness can attach it; an app that cannot gets that named stop, not a browser upload or direct vendor call.
-- `needs_connect`: stop and load `skills/Connect Account/` in `wiser` with the chosen service, `elevenlabs` or `heygen`, module `voices`, its `auth.md` and any returned label/status, for its own human turn. An existing connect in progress stays with that skill; no key is requested here.
+- `needs_connect`: stop and load `skills/connect-account/` in `wiser` with the chosen service, `elevenlabs` or `heygen`, module `voices`, its `auth.md` and any returned label/status, for its own human turn. An existing connect in progress stays with that skill; no key is requested here.
 - `needs_confirmation`: show the summary and input values, including the full values where shortened. Their yes: resend the identical action and input, with the same label if any, and `confirm: true`. No or unclear answer: stop or wait. A fresh stop with `reason: unmatched_confirm` is shown again and needs its own yes. Cloning consent is not gateway action approval.
-- Any other status, including `invalid_arguments`, `needs_provider_capability`, `denied` or `vendor_error`: stop and load `skills/Connection Troubleshooter/` in `wiser`, handing it the sanitized status and gateway route that returned it. Its next step is not permission to retry an uncertain creation.
+- Any other status, including `invalid_arguments`, `needs_provider_capability`, `denied` or `vendor_error`: stop and load `skills/connection-troubleshooter/` in `wiser`, handing it the sanitized status and gateway route that returned it. Its next step is not permission to retry an uncertain creation.
 - The expected data result: continue the branch. Neither data nor status: report what is missing and stop.
 
-Does the member ask to skip future gateway approvals? Yes: hand that named request to `skills/Standing Approval/` in `wiser`; ElevenLabs' and HeyGen's voice clone actions are not eligible, so do not promise an exemption or bypass a stop here. ElevenLabs narration's synthesis is eligible, and `skills/Narrate/` offers that grant; HeyGen synthesis has confirmation none and needs no grant. No: continue without that skill.
+Does the member ask to skip future gateway approvals? Yes: hand that named request to `skills/standing-approval/` in `wiser`; ElevenLabs' and HeyGen's voice clone actions are not eligible, so do not promise an exemption or bypass a stop here. ElevenLabs narration's synthesis is eligible, and `skills/narrate/` offers that grant; HeyGen synthesis has confirmation none and needs no grant. No: continue without that skill.
 
 ### 6. The free route only
 

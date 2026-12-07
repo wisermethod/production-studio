@@ -16,7 +16,7 @@ Use for mechanical filing of the caller's selected take. It makes no scene, rout
 
 Classifier seam: none.
 
-It installs nothing, uses only Node built-ins and ffprobe, and has no configuration, credential, model or network access. Load `skills/Narrate/SKILL.md` steps 2, 4, 7 and 8 before calling it. Step 7 is the normative take-record and filing shape; this page documents the operations that implement it, with only `route` added to the record, honest route facts in `inputs`, and measured aligned-WAV duration. Existing xAI records without `route` remain readable and are never rewritten by this tool.
+It installs nothing, uses only Node built-ins and ffprobe, and has no configuration, credential, model or network access. Load `skills/narrate/SKILL.md` steps 2, 4, 7 and 8 before calling it. Step 7 is the normative take-record and filing shape; this page documents the operations that implement it, with only `route` added to the record, honest route facts in `inputs`, and measured aligned-WAV duration. Existing xAI records without `route` remain readable and are never rewritten by this tool.
 
 ## Objective
 

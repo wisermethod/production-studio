@@ -16,7 +16,7 @@ Not for producing or rewriting a script. Judge a script for a narrated training 
 - **The eye:** a line that names what the screen does not show at that moment.
 - **The steps:** a step, or an order of steps, that the supplied stills or cue frames do not show.
 
-Owns: `skills/Write Script/`
+Owns: `skills/write-script/`
 
 The gate sits at the end, before the script is handed on. Out of scope: prose and writing `voice`, judged after this gate by `experts/Ghost Writer/` in `wiser`; the narration's sound; the motion; the cut; and publishing. This expert judges the words and screen plan against supplied stills or cue frames, never a take's audio or memory of the product. Which frames the video shows, how fast and for how long are not judged here.
 
