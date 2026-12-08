@@ -29,3 +29,11 @@ test **/test/**
 test **/tests/**
 test **/*.test.js
 test **/test_*.py
+
+# What a shipped file names and a member's copy leaves out, each with its reason.
+# The tool's guide gives the command that runs its tests, for someone working in the source.
+allow tools/Narration Takes/TOOL.md -> tools/Narration Takes/tests
+# The tool's guide gives the command that runs its tests, for someone working in the source.
+allow tools/Scene Composer/TOOL.md -> tools/Scene Composer/tests
+# A package manifest's test script names the test folder; a member's copy never runs npm test.
+allow **/package.json -> **/tests
