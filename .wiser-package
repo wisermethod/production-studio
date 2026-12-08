@@ -1,0 +1,10 @@
+{
+  "bases": {
+    "wiser": "6f5623a04b8752a49a5647ae5c6bdc4c633d075a"
+  },
+  "files": 52,
+  "format": 1,
+  "plugin": "production-studio",
+  "shiplist": "f63e742ea5f666fed332cb0c66fbba4a8dd5ec54",
+  "source_commit": "14f9d16a21211fd29de6f93644d9af5b889f3315"
+}
